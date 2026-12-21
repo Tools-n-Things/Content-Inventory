@@ -20,6 +20,8 @@
   .logo { width: 34px; height: 34px; background: var(--orange); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: white; }
   .brand-title { color: white; font-size: 15px; font-weight: 600; }
   .header-right { display: flex; align-items: center; gap: 12px; }
+  .dl-state { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.75); }
+  .dl-state.warn { color: var(--orange); }
   .save-state { color: rgba(255,255,255,.6); font-size: 12px; }
 
   .hero { background: var(--navy); padding: 18px 32px 28px; border-bottom: 4px solid var(--orange); }
@@ -79,7 +81,10 @@
   .pcard.p-blue input:checked + span { border-color: var(--blue); background: var(--blue-light); color: var(--text); }
   .pcard.p-green input:checked + span { border-color: var(--green); background: var(--green-light); color: var(--text); }
   .field.invalid .pcard span { border-color: var(--red); }
+  .pcard input:disabled + span { opacity: .4; cursor: not-allowed; background: var(--navy-xlight); }
   @media (max-width: 720px) { .pcards { grid-template-columns: 1fr 1fr; } }
+  .quick { background: var(--navy-xlight); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; }
+  .btn-link-plain { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; padding: 0; text-decoration: underline; }
   .sec { padding: 18px 0; border-top: 1px solid var(--border); }
   .sec:first-child { padding-top: 4px; border-top: none; }
   .sec-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
@@ -87,6 +92,7 @@
   .sec-head h3 { font-size: 14px; font-weight: 700; color: var(--navy); }
   .sec-head p { font-size: 12px; color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .item-name small.gaps { color: #7a3e00; font-weight: 600; }
   .badge.gap { background: white; color: var(--muted); border: 1px dashed var(--border); font-weight: 600; }
   .form-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
   .form-actions .left { margin-right: auto; }
@@ -166,7 +172,38 @@
   .file-box input[type="file"] { width: 100%; padding: 8px; border: 1.5px dashed var(--border); border-radius: var(--radius); background: white; font-size: 13px; }
   .ref-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 6px; font-size: 13px; }
 
+  /* DIRECTIONS */
+  .help summary { list-style: none; cursor: pointer; padding: 14px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; font-weight: 700; color: var(--navy); border-radius: var(--radius-lg); }
+  .help summary::-webkit-details-marker { display: none; }
+  .help summary::before { content: '▸'; margin-right: 8px; color: var(--orange); }
+  .help[open] summary::before { content: '▾'; }
+  .help summary .sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: auto; }
+  .help summary:focus-visible { outline: 3px solid rgba(33,114,183,.4); outline-offset: 2px; }
+  .help-modal { max-width: 760px; }
+  .help-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; position: sticky; top: -22px; background: white; padding: 8px 0; }
+  .help-body { font-size: 14px; }
+  .help-body h3 { font-size: 14px; color: var(--navy); margin: 18px 0 6px; }
+  .help-body p, .help-body li { margin-bottom: 6px; }
+  .help-body ul, .help-body ol { margin: 0 0 6px 20px; }
+  .help-body code { background: var(--navy-xlight); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .help-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+  .help-table th, .help-table td { text-align: left; padding: 7px 10px; border: 1px solid var(--border); vertical-align: top; }
+  .help-table th { background: var(--navy-xlight); color: var(--navy); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  .help-table td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .hdr-ghost { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.35); }
+  .hdr-ghost:hover { color: white; border-color: white; background: rgba(255,255,255,.1); }
+
+  /* REPORT AN ISSUE */
+  .modal-back { position: fixed; inset: 0; background: rgba(20,30,40,.55); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-back.open { display: flex; }
+  .modal { background: white; border-radius: var(--radius-lg); max-width: 560px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px; }
+  .modal h2 { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+  .modal .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
+  .rpt-details { background: var(--navy-xlight); border-radius: var(--radius); padding: 8px 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; white-space: pre-wrap; }
+
   @media (max-width: 720px) {
+    .help-table td:first-child { white-space: normal; }
     .grid-2, .grid-name, .files, .kv { grid-template-columns: 1fr; }
     header, .hero { padding-left: 16px; padding-right: 16px; }
     .main { padding: 16px 16px 48px; }
@@ -183,6 +220,9 @@
   </div>
   <div class="header-right">
     <div class="save-state" id="saveState" role="status" aria-live="polite">Not saved yet</div>
+    <div class="dl-state" id="dlState" role="status" aria-live="polite"></div>
+    <button type="button" class="btn btn-ghost btn-sm hdr-ghost" onclick="helpOpen()">How to use this tool</button>
+    <button type="button" class="btn btn-ghost btn-sm hdr-ghost" onclick="rptOpen()">Report an issue</button>
     <button class="btn btn-orange btn-sm" onclick="exportFile(); document.getElementById('share').scrollIntoView({behavior:'smooth'})">⬇ Download file</button>
   </div>
 </header>
@@ -201,12 +241,13 @@
 
   <div id="storageWarning"></div>
 
+
   <!-- PROGRAM -->
   <section class="card">
     <div class="card-head"><h2>Program</h2><span class="sub">Saves automatically in this browser</span></div>
     <div class="card-body">
       <div class="grid-2">
-        <div class="field"><label for="programName">Program name</label><input type="text" id="programName" placeholder="e.g., Meters | Entry-Level" oninput="syncMeta()" /></div>
+        <div class="field"><label for="programName">Program name</label><input type="text" id="programName" placeholder="e.g., Meters | Entry-Level" oninput="syncMeta()" /><div class="hint">Call it whatever you call this program.</div></div>
         <div class="field"><label for="trainerName">Your name</label><input type="text" id="trainerName" placeholder="Who's filling this out" oninput="syncMeta()" /></div>
       </div>
       <div class="grid-2">
@@ -220,13 +261,27 @@
   <section class="card" id="formCard">
     <div class="card-head"><h2 id="formTitle">Add content</h2><span class="sub">The more you fill in, the better the design team can plan</span></div>
     <div class="card-body">
+      <div class="quick" id="quickWrap">
+        <button type="button" class="btn-link-plain" id="quickToggle" onclick="toggleQuick()" aria-expanded="false">Have a list? Add several pieces at once</button>
+        <div id="quickPanel" style="display:none;margin-top:10px">
+          <label for="quickText">One piece per line</label>
+          <textarea id="quickText" rows="5" placeholder="Meter Reading ILT, Day 1&#10;Meter Reading Quiz&#10;Route Planning Job Aid"></textarea>
+          <div class="grid-2" style="margin-top:10px">
+            <div class="field" style="margin-bottom:0"><label for="quickCond">Where are they today? <span class="opt">(optional, applies to all)</span></label>
+              <select id="quickCond"><option value="">Decide later</option><option value="current">Current &amp; accurate</option><option value="minor">Minor updates needed</option><option value="outdated">Outdated</option><option value="broken">Broken / unusable</option><option value="doesnotexist">Needs to be created</option></select></div>
+            <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:8px;justify-content:flex-end"><button type="button" class="btn btn-ghost" onclick="toggleQuick()">Cancel</button><button type="button" class="btn btn-green" onclick="quickAdd()">Add these</button></div>
+          </div>
+          <div class="hint">You can fill in the details for each piece afterward. They show up in the list marked "Still needed."</div>
+          <div id="quickFeedback"></div>
+        </div>
+      </div>
       <div class="sec">
-        <div class="sec-head"><span class="sec-num">1</span><div><h3>The basics</h3><p>What it is and how urgent it is.</p></div></div>
+        <div class="sec-head"><span class="sec-num">1</span><div><h3>The basics</h3><p>What it is and how much attention it needs.</p></div></div>
         <div class="grid-name">
           <div class="field" id="f-name"><label for="f-name-input">Content name<span class="req">*</span></label><input type="text" id="f-name-input" placeholder="e.g., Meter Reading ILT, Day 1" /></div>
           <div class="field">
             <label for="f-type">Type</label>
-            <select id="f-type">
+            <select id="f-type" onchange="updateTypeHint()">
               <option value="">Select type</option>
               <option>ILT Session (live, in-person or virtual)</option>
               <option>eLearning (self-paced online course)</option>
@@ -239,6 +294,7 @@
               <option>OJT / On-the-Job Practice</option>
               <option>Other</option>
             </select>
+            <div class="hint" id="f-type-hint"></div>
           </div>
         </div>
         <div class="field" id="f-cond">
@@ -252,13 +308,15 @@
           </div>
         </div>
         <div class="field" id="f-needs" style="margin-bottom:0">
-          <div class="label" id="f-needs-label">What happens if this waits?<span class="req">*</span></div>
+          <div class="label" id="f-needs-label">How much does this need attention?<span class="req">*</span></div>
+          <div class="hint" style="margin:-2px 0 8px">This sets the order the design team works in. Nothing here is a deadline. Use "Hard deadline" below if a date is fixed.</div>
           <div class="pcards" role="radiogroup" aria-labelledby="f-needs-label">
-            <label class="pcard p-red"><input type="radio" name="needs" value="yes-urgent" /><span><b>Urgent</b>Learners are missing something or getting it wrong right now</span></label>
-            <label class="pcard p-orange"><input type="radio" name="needs" value="yes-soon" /><span><b>Soon</b>It's hurting the training, but people are working around it</span></label>
-            <label class="pcard p-blue"><input type="radio" name="needs" value="yes-eventually" /><span><b>When there's time</b>It would make things better, but it works as is</span></label>
-            <label class="pcard p-green"><input type="radio" name="needs" value="no" /><span><b>Leave it</b>Nothing needs to change</span></label>
+            <label class="pcard p-red"><input type="radio" name="needs" value="yes-urgent" /><span><b>Do first</b>Learners are getting it wrong or missing something right now</span></label>
+            <label class="pcard p-orange"><input type="radio" name="needs" value="yes-soon" /><span><b>Do next</b>It's hurting the training, but people are working around it</span></label>
+            <label class="pcard p-blue"><input type="radio" name="needs" value="yes-eventually" /><span><b>Standard</b>It would make things better. No deadline: we'll fit it in with the rest of the work</span></label>
+            <label class="pcard p-green"><input type="radio" name="needs" value="no" /><span><b>No change needed</b>Nothing needs to change</span></label>
           </div>
+          <div class="hint" id="f-needs-note"></div>
         </div>
       </div>
 
@@ -281,11 +339,15 @@
         <div class="field" style="margin-bottom:0"><label for="f-desc">What it covers</label><textarea id="f-desc" rows="2" placeholder="What this teaches or does, and the main topics in it"></textarea></div>
       </div>
 
-      <div class="sec">
+      <div class="sec" id="currentMore" style="display:none">
+        <button type="button" class="btn-link-plain" onclick="showMoreDetails()">This one is current. Add dependencies, a deadline or notes anyway</button>
+      </div>
+
+      <div class="sec" id="secDeps">
         <div class="sec-head"><span class="sec-num">3</span><div><h3>How it fits with other work</h3><p>Helps the design team group related pieces and decide what gets built first.</p></div></div>
         <div class="grid-2">
           <div class="field">
-            <label for="f-dep-search">Has to come after</label>
+            <label for="f-dep-search">Finish these first</label>
             <div id="f-dep-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
             <div style="position:relative;margin-top:6px">
               <input type="text" id="f-dep-search" placeholder="Search other pieces..." autocomplete="off" oninput="renderDepSuggestions()" onfocus="renderDepSuggestions()" onblur="setTimeout(hideDepSuggestions, 150)" />
@@ -305,7 +367,7 @@
         </div>
       </div>
 
-      <div class="sec">
+      <div class="sec" id="secNotes">
         <div class="sec-head"><span class="sec-num">4</span><div><h3>Anything else</h3><p>What's not working, what people struggle with, what you'd change.</p></div></div>
         <div class="field" style="margin-bottom:0"><label for="f-trainerNotes" class="sr-only">Notes for the design team</label><textarea id="f-trainerNotes" rows="3" placeholder="e.g., This session always runs long. People struggle with the scenario section. Ops wants this split into two shorter pieces."></textarea></div>
       </div>
@@ -324,6 +386,7 @@
       <div id="statsRow"></div>
       <div id="listTools"></div>
       <div id="list"></div>
+      <div id="undoBar" role="status" aria-live="polite"></div>
       <div id="clearRow" style="text-align:right;margin-top:12px"></div>
     </div>
   </section>
@@ -333,6 +396,10 @@
     <div class="card-head"><h2>Send to the design team</h2></div>
     <div class="card-body">
       <div id="checkResults"></div>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="field" style="margin-bottom:0"><label for="sendPm">Project Manager's email <span class="opt">(optional)</span></label><input type="text" id="sendPm" placeholder="name@company.com" oninput="saveRecipients()" /></div>
+        <div class="field" style="margin-bottom:0"><label for="sendId">Instructional Designer's email <span class="opt">(optional)</span></label><input type="text" id="sendId" placeholder="name@company.com" oninput="saveRecipients()" /><div class="hint">Saved in this browser. Used to start your email after you download.</div></div>
+      </div>
       <div class="share-row">
         <button class="btn btn-orange" onclick="exportFile()">⬇ Download my file</button>
         <p class="hint">Email or Teams the downloaded file to your designer. Made changes later? Download again and send the new one. Nothing on their side gets lost.</p>
@@ -346,7 +413,7 @@
           <div class="hint">Open a file you downloaded earlier, on any computer. It replaces what's on this page.</div>
         </div>
         <div class="file-box">
-          <label for="refFile">Working with a teammate?</label>
+          <label for="refFile">Combine with a coworker's file</label>
           <input type="file" id="refFile" accept=".json,application/json" multiple onchange="loadReferenceFiles(this)" />
           <div class="hint">Load their file so you can link your pieces to theirs. Their pieces stay theirs and aren't added to your file.</div>
         </div>
@@ -356,6 +423,115 @@
     </div>
   </section>
 
+</div>
+
+<!-- HOW TO USE -->
+<div class="modal-back" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="if(event.target===this)helpClose()">
+  <div class="modal help-modal">
+    <div class="help-top"><h2 id="helpTitle">How to use this tool</h2><button type="button" class="btn btn-ghost btn-sm" onclick="helpClose()">Close</button></div>
+    <div class="help-body">
+      <div class="banner"><strong>This tool saves only in this browser.</strong> If the page is refreshed or the cache and cookies are cleared, your work may be lost. Download your file before you close the page so you can continue later.</div>
+
+      <h3>Before you start</h3>
+      <ul>
+        <li>Work with the trainer, team lead or program requestor to find every file and piece of content used in the training.</li>
+        <li>Include content that works, as well as content that is missing or new.</li>
+      </ul>
+
+      <h3>1. Name the program</h3>
+      <p>Enter the program name and your name. Add the program length and who it is for if you know them.</p>
+
+      <h3>2. Add each piece of content</h3>
+      <p>Add one entry for every piece. Fill in all four sections as well as you can, then select <strong>+ Add to inventory</strong>. Select <strong>Cancel</strong> to discard an entry you are editing. Starting from a list? Use <strong>Have a list? Add several pieces at once</strong> to paste names, then finish the details later. Use <strong>Duplicate</strong> to copy a similar piece, such as Day 2 of a Day 1 session.</p>
+      <ol>
+        <li><strong>The basics.</strong> Enter the content name exactly as it appears on the content, choose a Type, say where it is today, and say how much it needs attention. If you choose "Current &amp; accurate," the tool sets "No change needed" for you and tucks away the dependency and notes sections. Use the link that appears to add them anyway.</li>
+        <li><strong>Size and scope.</strong> Enter how long a learner takes to go through it, where it lives (links or file path, with editing access if possible, plus any knowledge base links), and what it covers in one or two short sentences.</li>
+        <li><strong>How it fits with other work.</strong> Under "Finish these first," pick content that has to be finished or changed before this piece. The picker works once you have two or more entries. Leave it blank if the piece stands on its own. Explain the connection, and add a hard deadline and what is driving it only if one exists.</li>
+        <li><strong>Anything else.</strong> Add anything the other sections do not cover.</li>
+      </ol>
+
+      <h3>Type</h3>
+      <p class="hint" style="margin-bottom:8px">Not sure? Pick the closest one. The design team chooses the final format.</p>
+      <table class="help-table">
+        <tr><th>Type</th><th>Meaning</th></tr>
+        <tr><td>ILT Session</td><td>Content taught live, in person or virtually.</td></tr>
+        <tr><td>eLearning</td><td>Asynchronous, self-paced learning.</td></tr>
+        <tr><td>Job Aid / Quick Reference Guide</td><td>Material learners reference quickly. It can be client facing or internal.</td></tr>
+        <tr><td>Video</td><td>A voice-over PowerPoint, a short instructional video or a meeting.</td></tr>
+        <tr><td>Assessment / Quiz</td><td>Content that tests the learner's knowledge.</td></tr>
+        <tr><td>Facilitator Guide</td><td>Shows a trainer or facilitator how to present the information.</td></tr>
+        <tr><td>Participant Workbook</td><td>Materials a participant uses during the training.</td></tr>
+        <tr><td>SOP / Process Document</td><td>Explains how to use a tool or follow a process. It lives in the knowledge base.</td></tr>
+        <tr><td>OJT / On-the-Job Practice</td><td>Outlines, topics or competency demonstrations used while shadowing or working in a live system.</td></tr>
+        <tr><td>Other</td><td>Anything not listed. Describe it in the notes.</td></tr>
+      </table>
+
+      <h3>How much does this need attention?</h3>
+      <p class="hint" style="margin-bottom:8px">This sets the order the design team works in. It is not a deadline. Every piece except "No change needed" gets built into a work cycle. "No change needed" is set automatically for current content and is not available for content that needs to be created.</p>
+      <table class="help-table">
+        <tr><th>Choice</th><th>Use when</th></tr>
+        <tr><td>Do first</td><td>Learners are getting it wrong or missing something right now.</td></tr>
+        <tr><td>Do next</td><td>It's hurting the training, but people are working around it.</td></tr>
+        <tr><td>Standard</td><td>It would make things better. No deadline: we'll fit it in with the rest of the work.</td></tr>
+        <tr><td>No change needed</td><td>Nothing needs to change.</td></tr>
+      </table>
+
+      <h3>3. Review the inventory</h3>
+      <p>Check that every known piece is included, each condition makes sense, and critical dependencies and deadlines are listed. Pieces missing details show a "Still needed" line. Select <strong>Edit</strong>, <strong>Duplicate</strong> or <strong>Remove</strong> on a piece at any time. With 3 or more pieces, you can search, filter by condition or attention level, and sort. <strong>Clear the entire inventory</strong> removes every piece but keeps your program details, and you can undo it for a few seconds.</p>
+
+      <h3>4. Send it to the design team</h3>
+      <ol>
+        <li>Optional: enter the Project Manager's and Instructional Designer's emails under "Send to the design team."</li>
+        <li>Select <strong>Download my file</strong>. The top of the page shows whether your latest changes have been downloaded.</li>
+        <li>Use <strong>Open email draft in Gmail</strong> after downloading, attach the file, and send it to both the Project Manager and the Instructional Designer. Teams works too.</li>
+        <li>Splitting the work? Send your file to a teammate to continue it, or send several files to the designer. Use <strong>Combine with a coworker's file</strong> to load their file and link pieces across files.</li>
+      </ol>
+      <p>To come back later, reopen the tool in the same browser. On another browser or computer, use <strong>Pick up where you left off</strong> to load your most recent downloaded file. Loading a file replaces what is on the page.</p>
+
+      <h3>Troubleshooting</h3>
+      <ul>
+        <li><strong>A file will not download.</strong> Check your browser's download blocker. If it keeps happening, contact the project manager.</li>
+        <li><strong>A shared file will not load.</strong> Keep it in its original <code>.json</code> format. The tool cannot read other formats.</li>
+        <li><strong>Something else is broken.</strong> Use <strong>Report an issue</strong> at the top of the page.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT AN ISSUE -->
+<div class="modal-back" id="rptModal" role="dialog" aria-modal="true" aria-labelledby="rptTitle" onclick="if(event.target===this)rptClose()">
+  <div class="modal">
+    <h2 id="rptTitle">Report an issue</h2>
+    <p class="sub">Tell us what went wrong or what's confusing. The details below are added automatically.</p>
+    <div class="field">
+      <label for="rptKind">What kind of issue?</label>
+      <select id="rptKind">
+        <option>Something is broken</option>
+        <option>Something is confusing</option>
+        <option>My file won't download or load</option>
+        <option>I lost my work</option>
+        <option>Suggestion</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rptText">What happened?<span class="req">*</span></label>
+      <textarea id="rptText" rows="4" placeholder="What were you trying to do, and what did you see instead?"></textarea>
+      <div id="rptErr"></div>
+    </div>
+    <div class="field">
+      <label for="rptTo">Send to</label>
+      <input type="text" id="rptTo" placeholder="email address" />
+      <div class="hint">Saved in this browser for next time.</div>
+    </div>
+    <div class="label">Added automatically</div>
+    <div class="rpt-details" id="rptDetails"></div>
+    <div id="rptFeedback"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" onclick="rptClose()">Close</button>
+      <button type="button" class="btn btn-navy" onclick="rptCopy()">Copy report</button>
+      <button type="button" class="btn btn-orange" onclick="rptEmail()">Open in Gmail</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -385,7 +561,19 @@ function loadState() {
   } catch (e) { storageOK = false; }
   return defaultState();
 }
-function saveState() {
+function needsDownload() { return state.deliverables.length > 0 && (!state.lastDownloadedAt || state.dirty); }
+function renderDlState() {
+  const el = document.getElementById('dlState');
+  if (!el) return;
+  if (!state.deliverables.length) { el.textContent = ''; el.className = 'dl-state'; return; }
+  if (!state.lastDownloadedAt) { el.textContent = 'Not downloaded yet'; el.className = 'dl-state warn'; }
+  else if (state.dirty) { el.textContent = 'Changes not downloaded'; el.className = 'dl-state warn'; }
+  else { el.textContent = 'Downloaded ' + new Date(state.lastDownloadedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); el.className = 'dl-state'; }
+}
+window.addEventListener('beforeunload', e => { if (needsDownload()) { e.preventDefault(); e.returnValue = ''; } });
+function saveState(clean) {
+  if (!clean) state.dirty = true;
+  renderDlState();
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     document.getElementById('saveState').textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -448,8 +636,52 @@ function addDep(id) { if (!selectedDeps.includes(id)) selectedDeps.push(id); doc
 function removeDep(id) { selectedDeps = selectedDeps.filter(x => x !== id); renderDepChips(); }
 
 // ─── FORM ──────────────────────────────────────────────────────────────────
+const TYPE_HINTS = {
+  'ILT Session (live, in-person or virtual)': 'Taught live, in person or virtually.',
+  'eLearning (self-paced online course)': 'Self-paced learning people take on their own.',
+  'Job Aid / Quick Reference Guide': 'Something learners look at quickly. It can be client facing or internal.',
+  'Video': 'Includes voice-over PowerPoints, short how-to videos and recorded meetings.',
+  'Assessment / Quiz': 'Tests what the learner knows.',
+  'Facilitator Guide': 'Shows a trainer how to present the material.',
+  'Participant Workbook': 'Materials a participant uses during training.',
+  'SOP / Process Document': 'Explains how to use a tool or follow a process. It usually lives in the knowledge base.',
+  'OJT / On-the-Job Practice': 'Outlines, topics or competency checks used while shadowing or working in a live system.',
+  'Other': 'Describe it in the notes at the bottom.'
+};
+function updateTypeHint() {
+  const el = document.getElementById('f-type-hint');
+  if (el) el.textContent = TYPE_HINTS[document.getElementById('f-type').value] || 'Not sure? Pick the closest one. The design team picks the final format.';
+}
+let showMoreCurrent = false;
+function applyCurrentSections() {
+  const cur = radioVal('cond') === 'current';
+  const hasData = selectedDeps.length || ['f-depNotes', 'f-neededBy', 'f-neededByReason', 'f-trainerNotes'].some(id => document.getElementById(id).value.trim());
+  const hide = cur && !showMoreCurrent && !hasData;
+  document.getElementById('secDeps').style.display = hide ? 'none' : '';
+  document.getElementById('secNotes').style.display = hide ? 'none' : '';
+  document.getElementById('currentMore').style.display = hide ? 'block' : 'none';
+}
+function showMoreDetails() { showMoreCurrent = true; applyCurrentSections(); document.getElementById('secDeps').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 function updateLengthLabel() {
-  if (radioVal('cond') === 'current' && !radioVal('needs')) { const l = document.querySelector('input[name="needs"][value="no"]'); if (l) l.checked = true; }
+  const condNow = radioVal('cond');
+  const noBox = document.querySelector('input[name="needs"][value="no"]');
+  const lockNo = condNow === 'doesnotexist';
+  if (noBox) {
+    noBox.disabled = lockNo;
+    if (lockNo && noBox.checked) noBox.checked = false;
+    noBox.closest('.pcard').title = lockNo ? 'Not available: this content still needs to be created.' : '';
+  }
+  const note = document.getElementById('f-needs-note');
+  if (note) note.textContent = lockNo ? 'Content that needs to be created always gets built, so "No change needed" isn\'t available.' : '';
+  const isCurrent = condNow === 'current';
+  document.querySelectorAll('input[name="needs"]').forEach(r => {
+    if (r.value === 'no') return;
+    r.disabled = isCurrent;
+    r.closest('.pcard').title = isCurrent ? 'Not available: this content is current and accurate.' : '';
+  });
+  if (isCurrent && noBox) { noBox.checked = true; setInvalid('f-needs', false); }
+  if (isCurrent && note) note.textContent = 'This content is current and accurate, so it is set to "No change needed".';
+  applyCurrentSections();
   const isNew = radioVal('cond') === 'doesnotexist';
   document.getElementById('f-duration-label').textContent = isNew ? 'Expected length' : 'Length';
   document.getElementById('f-duration-hint').textContent = isNew
@@ -463,6 +695,8 @@ function missingDetails(item) {
   if (!item.duration) gaps.push('length');
   if (!(item.desc || '').trim()) gaps.push('what it covers');
   if (item.condition !== 'doesnotexist' && !(item.location || '').trim()) gaps.push('where it lives');
+  if (!item.condition) gaps.push('where it is today');
+  if (!item.needsUpdate) gaps.push('how much it needs attention');
   return gaps;
 }
 function setInvalid(fieldId, on, msg) {
@@ -480,8 +714,9 @@ function saveDeliverable() {
   const needs = radioVal('needs');
   setInvalid('f-name', !name, 'Give this piece a name.');
   setInvalid('f-cond', !cond, 'Pick where it is today.');
-  setInvalid('f-needs', !needs, 'Pick what happens if this waits.');
+  setInvalid('f-needs', !needs, 'Pick how much this needs attention.');
   if (!name || !cond || !needs) return;
+  if (cond === 'doesnotexist' && needs === 'no') { setInvalid('f-needs', true, 'Content that needs to be created can\'t be "No change needed".'); return; }
 
   const raw = parseFloat(document.getElementById('f-duration').value) || 0;
   const unit = document.getElementById('f-duration-unit').value;
@@ -517,11 +752,13 @@ function saveDeliverable() {
 
 function resetForm() {
   editingId = null;
+  showMoreCurrent = false;
   document.getElementById('formTitle').textContent = 'Add content';
   document.getElementById('submitBtn').textContent = '+ Add to inventory';
   document.getElementById('cancelEditBtn').style.display = 'none';
   ['f-name-input', 'f-duration', 'f-desc', 'f-location', 'f-depNotes', 'f-trainerNotes', 'f-neededBy', 'f-neededByReason', 'f-dep-search'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('f-type').value = '';
+  updateTypeHint();
   document.getElementById('f-duration-unit').value = 'min';
   document.querySelectorAll('input[name="cond"], input[name="needs"]').forEach(r => { r.checked = false; });
   ['f-name', 'f-cond', 'f-needs'].forEach(id => setInvalid(id, false));
@@ -541,6 +778,7 @@ function editItem(id) {
   document.getElementById('cancelEditBtn').style.display = 'inline-flex';
   document.getElementById('f-name-input').value = item.name;
   document.getElementById('f-type').value = item.type || '';
+  updateTypeHint();
   document.getElementById('f-duration').value = item.duration || '';
   document.getElementById('f-desc').value = item.desc || '';
   document.getElementById('f-location').value = item.location || '';
@@ -554,6 +792,50 @@ function editItem(id) {
   renderDepChips();
   updateLengthLabel();
   document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleQuick() {
+  const p = document.getElementById('quickPanel');
+  const open = p.style.display === 'none';
+  p.style.display = open ? 'block' : 'none';
+  document.getElementById('quickToggle').setAttribute('aria-expanded', open);
+  document.getElementById('quickFeedback').innerHTML = '';
+  if (open) document.getElementById('quickText').focus();
+}
+function quickAdd() {
+  const raw = document.getElementById('quickText').value.split('\n')
+    .map(l => l.replace(/^[\s\-*\u2022\d.)]+/, '').trim()).filter(Boolean);
+  const have = new Set(state.deliverables.map(d => d.name.trim().toLowerCase()));
+  const added = [], skipped = [];
+  raw.forEach(name => {
+    const k = name.toLowerCase();
+    if (have.has(k)) { skipped.push(name); return; }
+    have.add(k); added.push(name);
+  });
+  if (!added.length) { document.getElementById('quickFeedback').innerHTML = '<div class="banner">' + (raw.length ? 'Those names are already in your inventory.' : 'Type or paste at least one name.') + '</div>'; return; }
+  const cond = document.getElementById('quickCond').value;
+  added.forEach(name => state.deliverables.push({
+    id: uid(), name, type: '', duration: 0, desc: '', location: '', condition: cond,
+    needsUpdate: cond === 'current' ? 'no' : '', dependsOn: [], depNotes: '', trainerNotes: '',
+    neededBy: '', neededByReason: '', editedAt: nowISO(), editedBy: state.meta.trainerName || ''
+  }));
+  saveState(); render();
+  document.getElementById('quickText').value = '';
+  document.getElementById('quickFeedback').innerHTML = `<div class="banner green">Added ${added.length} piece${added.length === 1 ? '' : 's'}.${skipped.length ? ' Skipped ' + skipped.length + ' already in your inventory.' : ''} Click Edit on each to finish the details.</div>`;
+}
+function duplicateItem(id) {
+  const item = state.deliverables.find(d => d.id === id);
+  if (!item) return;
+  const copy = JSON.parse(JSON.stringify(item));
+  copy.id = uid();
+  copy.name = item.name + ' (copy)';
+  copy.editedAt = nowISO();
+  state.deliverables.splice(state.deliverables.indexOf(item) + 1, 0, copy);
+  saveState();
+  render();
+  editItem(copy.id);
+  const inp = document.getElementById('f-name-input');
+  inp.focus(); inp.select();
 }
 
 function deleteItem(id) {
@@ -571,13 +853,31 @@ function deleteItem(id) {
   render();
 }
 
+let undoTimer = null, undoSnap = null;
 function clearAll() {
-  if (!state.deliverables.length) return;
-  if (!confirm('Remove everything from this inventory and start over? Your designer will see these as removed the next time you send a file.')) return;
+  const n = state.deliverables.length;
+  if (!n) return;
+  if (!confirm(`Clear the entire inventory?\n\nThis removes all ${n} piece${n === 1 ? '' : 's'}. Your program name and your name stay. Your designer will see these as removed the next time you send a file.\n\nYou can undo this for a few seconds afterward.`)) return;
+  undoSnap = JSON.parse(JSON.stringify({ deliverables: state.deliverables, removedIds: state.removedIds }));
   state.deliverables.forEach(d => { if (!state.removedIds.includes(d.id)) state.removedIds.push(d.id); });
   state.deliverables = [];
   openCards.clear();
   resetForm();
+  saveState();
+  render();
+  showUndo(n);
+}
+function showUndo(n) {
+  clearTimeout(undoTimer);
+  document.getElementById('undoBar').innerHTML = `<div class="banner blue" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Cleared ${n} piece${n === 1 ? '' : 's'}.</span><button type="button" class="btn btn-navy btn-sm" onclick="undoClear()">Undo</button></div>`;
+  undoTimer = setTimeout(hideUndo, 15000);
+}
+function hideUndo() { clearTimeout(undoTimer); undoSnap = null; document.getElementById('undoBar').innerHTML = ''; }
+function undoClear() {
+  if (!undoSnap) return;
+  state.deliverables = undoSnap.deliverables;
+  state.removedIds = undoSnap.removedIds;
+  hideUndo();
   saveState();
   render();
 }
@@ -591,16 +891,19 @@ const COND = {
   doesnotexist: ['b-navy',   '🆕 Needs to be created'],
 };
 const NEEDS = {
-  'yes-urgent':     ['b-red',    'Urgent'],
-  'yes-soon':       ['b-orange', 'Soon'],
-  'yes-eventually': ['b-blue',   'When there\'s time'],
-  'no':             ['b-green',  'Leave it'],
+  'yes-urgent':     ['b-red',    'Do first'],
+  'yes-soon':       ['b-orange', 'Do next'],
+  'yes-eventually': ['b-blue',   'Standard'],
+  'no':             ['b-green',  'No change needed'],
 };
 const badge = (map, key) => map[key] ? `<span class="badge ${map[key][0]}">${map[key][1]}</span>` : '';
 
 let openCards = new Set();
 let filterText = '';
 let filterCond = '';
+let filterNeed = '';
+let sortMode = '';
+const NEED_RANK = { 'yes-urgent': 0, 'yes-soon': 1, 'yes-eventually': 2, 'no': 3 };
 function toggleCard(id) {
   if (openCards.has(id)) openCards.delete(id); else openCards.add(id);
   document.getElementById('body_' + id)?.classList.toggle('open', openCards.has(id));
@@ -609,6 +912,8 @@ function toggleCard(id) {
 function setFilter() {
   filterText = document.getElementById('searchBox').value.trim().toLowerCase();
   filterCond = document.getElementById('condFilter').value;
+  filterNeed = document.getElementById('needFilter').value;
+  sortMode = document.getElementById('sortBox').value;
   renderList();
 }
 
@@ -620,22 +925,32 @@ function render() {
     <div class="stats">
       <div class="stat"><b>${items.length}</b>pieces</div>
       <div class="stat"><b>${items.filter(i => i.condition === 'doesnotexist').length}</b>need to be created</div>
-      <div class="stat"><b>${items.filter(i => i.needsUpdate === 'yes-urgent').length}</b>urgent</div>
+      <div class="stat"><b>${items.filter(i => i.needsUpdate === 'yes-urgent').length}</b>do first</div>
       <div class="stat"><b>${Math.round(totalMins / 60 * 10) / 10}h</b>total length</div>
     </div>` : '';
-  document.getElementById('listTools').innerHTML = items.length > 4 ? `
+  document.getElementById('listTools').innerHTML = items.length >= 3 ? `
     <div class="list-tools">
       <input type="search" id="searchBox" placeholder="Search by name..." value="${esc(filterText)}" oninput="setFilter()" aria-label="Search inventory" />
       <select id="condFilter" onchange="setFilter()" aria-label="Filter by status">
         <option value="">All statuses</option>
         ${Object.entries(COND).map(([k, v]) => `<option value="${k}" ${filterCond === k ? 'selected' : ''}>${v[1]}</option>`).join('')}
       </select>
+      <select id="needFilter" onchange="setFilter()" aria-label="Filter by attention level">
+        <option value="">All attention levels</option>
+        ${Object.entries(NEEDS).map(([k, v]) => `<option value="${k}" ${filterNeed === k ? 'selected' : ''}>${v[1]}</option>`).join('')}
+      </select>
+      <select id="sortBox" onchange="setFilter()" aria-label="Sort">
+        <option value="" ${sortMode === '' ? 'selected' : ''}>Order added</option>
+        <option value="need" ${sortMode === 'need' ? 'selected' : ''}>Most attention first</option>
+        <option value="name" ${sortMode === 'name' ? 'selected' : ''}>Name A to Z</option>
+      </select>
     </div>` : '';
-  if (items.length <= 4) { filterText = ''; filterCond = ''; }
-  document.getElementById('clearRow').innerHTML = items.length ? '<button class="btn-link" onclick="clearAll()">Clear everything</button>' : '';
+  if (items.length < 3) { filterText = ''; filterCond = ''; filterNeed = ''; sortMode = ''; }
+  document.getElementById('clearRow').innerHTML = items.length ? '<button type="button" class="btn btn-danger btn-sm" onclick="clearAll()">Clear the entire inventory</button>' : '';
   renderList();
   renderRefList();
   renderChecks();
+  renderDlState();
 }
 
 function renderList() {
@@ -643,8 +958,10 @@ function renderList() {
   const list = document.getElementById('list');
   if (!items.length) { list.innerHTML = '<div class="empty">Nothing here yet. Add your first piece of content above.</div>'; return; }
   const shown = items.map((item, i) => ({ item, n: i + 1 }))
-    .filter(({ item }) => (!filterText || item.name.toLowerCase().includes(filterText)) && (!filterCond || item.condition === filterCond));
-  if (!shown.length) { list.innerHTML = '<div class="empty">No pieces match that search.</div>'; return; }
+    .filter(({ item }) => (!filterText || item.name.toLowerCase().includes(filterText)) && (!filterCond || item.condition === filterCond) && (!filterNeed || item.needsUpdate === filterNeed));
+  if (sortMode === 'need') shown.sort((a, b) => (NEED_RANK[a.item.needsUpdate] ?? 4) - (NEED_RANK[b.item.needsUpdate] ?? 4) || a.n - b.n);
+  else if (sortMode === 'name') shown.sort((a, b) => a.item.name.localeCompare(b.item.name));
+  if (!shown.length) { list.innerHTML = '<div class="empty">No pieces match those filters.</div>'; return; }
   list.innerHTML = '<div class="item-list">' + shown.map(({ item, n }) => {
     const deps = (item.dependsOn || []).map(id => { const p = pieceById(id); return p ? p.name + (p.own ? '' : ` (${p.by})`) : 'a piece that isn\'t loaded'; });
     const blockers = dependentsOf(item.id).map(b => b.name + (b.own ? '' : ` (${b.by})`));
@@ -654,13 +971,12 @@ function renderList() {
     <div class="item ${linked ? 'linked' : ''}">
       <button type="button" class="item-head" id="head_${item.id}" aria-expanded="${open}" onclick="toggleCard('${item.id}')">
         <div class="item-num">${n}</div>
-        <div class="item-name">${esc(item.name)}${item.type ? `<small>${esc(item.type)}</small>` : ''}</div>
+        <div class="item-name">${esc(item.name)}${item.type ? `<small>${esc(item.type)}</small>` : ''}${missingDetails(item).length ? `<small class="gaps">Still needed: ${missingDetails(item).join(', ')}</small>` : ''}</div>
         <div class="item-badges">
           ${badge(COND, item.condition)}
           ${badge(NEEDS, item.needsUpdate)}
           ${item.neededBy ? `<span class="badge b-red">⏰ ${esc(fmtDate(item.neededBy))}</span>` : ''}
-          ${missingDetails(item).length ? `<span class="badge gap">${missingDetails(item).length} detail${missingDetails(item).length > 1 ? 's' : ''} missing</span>` : ''}
-        </div>
+                  </div>
         <span class="caret" aria-hidden="true">▾</span>
       </button>
       <div class="item-body ${open ? 'open' : ''}" id="body_${item.id}">
@@ -679,6 +995,7 @@ function renderList() {
         ${item.trainerNotes ? `<div class="note"><strong>Notes:</strong> ${esc(item.trainerNotes)}</div>` : ''}
         <div class="item-actions">
           <button type="button" class="btn btn-ghost btn-sm" onclick="editItem('${item.id}')">Edit</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="duplicateItem('${item.id}')">Duplicate</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">Remove</button>
         </div>
       </div>
@@ -694,7 +1011,7 @@ function renderChecks() {
   const notes = [];
   if (!state.meta.trainerName.trim()) notes.push('Add your name at the top so the design team knows whose file this is.');
   if (!state.meta.programName.trim()) notes.push('Add the program name at the top.');
-  const gapCount = { 'type': 0, 'length': 0, 'what it covers': 0, 'where it lives': 0 };
+  const gapCount = { 'type': 0, 'length': 0, 'what it covers': 0, 'where it lives': 0, 'where it is today': 0, 'how much it needs attention': 0 };
   items.forEach(i => missingDetails(i).forEach(g => gapCount[g]++));
   const gapText = Object.entries(gapCount).filter(([, n]) => n).map(([g, n]) => `${n} missing ${g}`);
   if (gapText.length) notes.push(`Some pieces are missing details the design team uses to estimate time: ${gapText.join(', ')}. Best guesses are fine.`);
@@ -721,6 +1038,19 @@ function findCycles() {
 }
 
 // ─── EXPORT ────────────────────────────────────────────────────────────────
+let lastFileName = '';
+const RCPT_KEY = 'idt_trainer_inventory_recipients';
+function saveRecipients() { try { localStorage.setItem(RCPT_KEY, JSON.stringify({ pm: document.getElementById('sendPm').value.trim(), id: document.getElementById('sendId').value.trim() })); } catch (e) {} }
+function loadRecipients() { try { const r = JSON.parse(localStorage.getItem(RCPT_KEY) || '{}'); document.getElementById('sendPm').value = r.pm || ''; document.getElementById('sendId').value = r.id || ''; } catch (e) {} }
+function sendDraft() {
+  const to = [document.getElementById('sendPm').value.trim(), document.getElementById('sendId').value.trim()].filter(Boolean).join(',');
+  const prog = state.meta.programName || 'my program';
+  const subject = `Content Inventory: ${prog}${state.meta.trainerName ? ' (' + state.meta.trainerName + ')' : ''}`;
+  const body = `Hi,\n\nAttached is the content inventory for ${prog}: ${state.deliverables.length} piece${state.deliverables.length === 1 ? '' : 's'}.${lastFileName ? '\nFile: ' + lastFileName : ''}\n\nPlease let me know if you have questions.\n\n${state.meta.trainerName || ''}`;
+  const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) document.getElementById('exportFeedback').insertAdjacentHTML('beforeend', '<div class="banner" style="margin-top:8px">Your browser blocked the Gmail window. Email or Teams the file to your Project Manager and Instructional Designer yourself.</div>');
+}
 function exportFile() {
   const fb = document.getElementById('exportFeedback');
   if (!state.deliverables.length) { fb.innerHTML = '<div class="banner red">Nothing to download yet. Add a piece first.</div>'; return; }
@@ -738,7 +1068,9 @@ function exportFile() {
   a.href = url; a.download = name; a.style.display = 'none';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
-  fb.innerHTML = `<div class="banner green">Downloaded <strong>${esc(name)}</strong>. Send it to your designer.</div>`;
+  lastFileName = name;
+  state.lastDownloadedAt = nowISO(); state.dirty = false; saveState(true);
+  fb.innerHTML = `<div class="banner green"><strong>Downloaded ${esc(name)}.</strong> It isn't sent yet.<ol style="margin:6px 0 8px 20px"><li>Open the email draft below.</li><li>Attach the file you just downloaded. It's in your Downloads folder.</li><li>Send it to your Project Manager and Instructional Designer.</li></ol><button type="button" class="btn btn-orange btn-sm" onclick="sendDraft()">Open email draft in Gmail</button></div>`;
 }
 
 // ─── OPEN A SAVED FILE / TEAMMATE FILES ────────────────────────────────────
@@ -766,7 +1098,8 @@ async function restoreFromFile(input) {
     state.deliverables = data.deliverables;
     state.removedIds = data.removedIds || [];
     openCards.clear();
-    saveState(); loadMetaIntoForm(); resetForm(); render();
+    state.lastDownloadedAt = nowISO();
+    saveState(true); state.dirty = false; saveState(true); loadMetaIntoForm(); resetForm(); render();
     fileFeedback('green', `Opened ${data.deliverables.length} piece${data.deliverables.length === 1 ? '' : 's'} from ${f.name}.`);
   } catch (e) { fileFeedback('red', e.message); }
   input.value = '';
@@ -784,12 +1117,12 @@ async function loadReferenceFiles(input) {
       state.references.push({ trainer: who, programName: (data.program && data.program.name) || '', loadedAt: nowISO(), deliverables: data.deliverables.map(d => ({ id: d.id, name: d.name, dependsOn: d.dependsOn || [] })) });
     } catch (e) { msgs.push(e.message); }
   }
-  saveState(); render();
+  saveState(true); render();
   if (msgs.length) fileFeedback('red', msgs.join(' '));
   else if (files.length) fileFeedback('green', 'Loaded. Their pieces now show up when you link content.');
   input.value = '';
 }
-function removeReference(idx) { state.references = (state.references || []).filter((r, i) => i !== idx); saveState(); render(); }
+function removeReference(idx) { state.references = (state.references || []).filter((r, i) => i !== idx); saveState(true); render(); }
 function renderRefList() {
   const refs = state.references || [];
   document.getElementById('refList').innerHTML = refs.length ? '<div style="margin-top:14px"><div class="label">Teammate files loaded</div>' + refs.map((r, idx) => `
@@ -799,9 +1132,79 @@ function renderRefList() {
     </div>`).join('') + '</div>' : '';
 }
 
+// ─── REPORT AN ISSUE ───────────────────────────────────────────────────────
+// Set REPORT_TO to the team's address to prefill it for everyone. Users can still change it.
+const REPORT_TO = '';
+const REPORT_TO_KEY = 'idt_trainer_inventory_report_to';
+function rptDetailsText() {
+  const n = state.deliverables.length;
+  return [
+    'Tool: Program Content Inventory',
+    'Page: ' + location.href.split('#')[0],
+    'Program: ' + (state.meta.programName || '(not entered)'),
+    'Name: ' + (state.meta.trainerName || '(not entered)'),
+    'Pieces in inventory: ' + n,
+    'Teammate files loaded: ' + (state.references || []).length,
+    'Saving in browser: ' + (storageOK ? 'yes' : 'NO'),
+    'Browser: ' + navigator.userAgent,
+    'Time: ' + new Date().toString(),
+  ].join('\n');
+}
+function rptOpen() {
+  let to = REPORT_TO;
+  try { to = localStorage.getItem(REPORT_TO_KEY) || REPORT_TO; } catch (e) {}
+  document.getElementById('rptTo').value = to;
+  document.getElementById('rptDetails').textContent = rptDetailsText();
+  document.getElementById('rptFeedback').innerHTML = '';
+  document.getElementById('rptErr').innerHTML = '';
+  document.getElementById('rptModal').classList.add('open');
+  document.getElementById('rptText').focus();
+}
+function helpOpen() { document.getElementById('helpModal').classList.add('open'); document.querySelector('#helpModal .modal').scrollTop = 0; }
+function helpClose() { document.getElementById('helpModal').classList.remove('open'); }
+function rptClose() { document.getElementById('rptModal').classList.remove('open'); }
+function rptBody() {
+  return document.getElementById('rptKind').value + '\n\n' + document.getElementById('rptText').value.trim() + '\n\n---\n' + rptDetailsText();
+}
+function rptCheck() {
+  const ok = document.getElementById('rptText').value.trim();
+  document.getElementById('rptErr').innerHTML = ok ? '' : '<div class="field-error">Add a sentence about what happened.</div>';
+  return !!ok;
+}
+function rptRemember() { try { localStorage.setItem(REPORT_TO_KEY, document.getElementById('rptTo').value.trim()); } catch (e) {} }
+function rptEmail() {
+  if (!rptCheck()) return;
+  rptRemember();
+  const to = document.getElementById('rptTo').value.trim();
+  const subject = 'Content Inventory issue: ' + document.getElementById('rptKind').value;
+  const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rptBody());
+  const w = window.open(url, '_blank', 'noopener');
+  document.getElementById('rptFeedback').innerHTML = w
+    ? '<div class="banner green">Opened a draft in Gmail. Review it and press Send.</div>'
+    : '<div class="banner">Your browser blocked the Gmail window. Use "Copy report" and paste it into an email instead.</div>';
+}
+async function rptCopy() {
+  if (!rptCheck()) return;
+  rptRemember();
+  const text = 'To: ' + document.getElementById('rptTo').value.trim() + '\nSubject: Content Inventory issue: ' + document.getElementById('rptKind').value + '\n\n' + rptBody();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById('rptFeedback').innerHTML = ok
+    ? '<div class="banner green">Copied. Paste it into an email or Teams message.</div>'
+    : '<div class="banner red">Copy didn\'t work. Select the text in the box above and copy it by hand.</div>';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { rptClose(); helpClose(); } });
+
 // ─── INIT ──────────────────────────────────────────────────────────────────
 state = loadState();
 loadMetaIntoForm();
+loadRecipients();
+updateTypeHint();
 renderDepChips();
 showStorageWarning();
 render();
